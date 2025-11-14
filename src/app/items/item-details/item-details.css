@@ -1,0 +1,33 @@
+.back-btn {
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.6rem;
+}
+
+.state-msg {
+  margin-top: 1rem;
+}
+
+.state-msg.error {
+  color: #b00020;
+}
+
+.details-card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.details-layout {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.details-layout img {
+  max-width: 260px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.details-info p {
+  margin: 0.15rem 0;
+}

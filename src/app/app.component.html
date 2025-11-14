@@ -1,0 +1,34 @@
+<nav class="navbar">
+  <div class="navbar-logo">HW6 Items App</div>
+
+  <ul class="navbar-links">
+    <li>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+    </li>
+    <li>
+      <a routerLink="/about" routerLinkActive="active">
+        About
+      </a>
+    </li>
+    <li>
+      <a routerLink="/items" routerLinkActive="active">
+        Items
+      </a>
+    </li>
+    <li>
+      <a routerLink="/login" routerLinkActive="active">
+        Login
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>

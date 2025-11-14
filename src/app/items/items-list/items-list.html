@@ -1,0 +1,32 @@
+<section class="items-list">
+  <h2>Items</h2>
+
+  <form (ngSubmit)="onSearch()" class="search-form">
+    <input
+      type="text"
+      name="q"
+      [(ngModel)]="searchTerm"
+      placeholder="Search items…"
+    />
+    <button type="submit">Search</button>
+  </form>
+
+  <div *ngIf="isLoading" class="state-msg">
+    Loading items…
+  </div>
+
+  <div *ngIf="!isLoading && errorMessage" class="state-msg error">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage && items.length === 0" class="state-msg">
+    No items found.
+  </div>
+
+  <div
+    *ngIf="!isLoading && !errorMessage && items.length > 0"
+    class="items-grid"
+  >
+    <app-item-card *ngFor="let item of items" [item]="item"></app-item-card>
+  </div>
+</section>

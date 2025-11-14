@@ -1,0 +1,129 @@
+/* Общий фон страницы */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f2937 0%, #4b5563 40%, #0f172a 100%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f9fafb;
+}
+
+/* Контейнер всего приложения */
+.app-bg {
+  position: relative;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Картинка / “скала” на заднем плане (условно) */
+.hero-bg {
+  position: absolute;
+  top: 6rem;
+  width: 80%;
+  max-width: 960px;
+  height: 220px;
+  border-radius: 32px;
+  background: radial-gradient(circle at 10% 20%, #f97316 0, transparent 45%),
+              radial-gradient(circle at 80% 80%, #22c55e 0, transparent 45%),
+              linear-gradient(135deg, #0f172a, #020617);
+  box-shadow: 0 35px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Стеклянный navbar */
+.glass-nav {
+  position: relative;
+  margin-top: 4rem;
+  width: 80%;
+  max-width: 960px;
+  padding: 0.9rem 2.5rem;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(15, 23, 42, 0.35);
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.2);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.7);
+
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+
+.glass-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.glass-nav a {
+  text-decoration: none;
+  color: #e5e7eb;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  position: relative;
+  padding: 0.15rem 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Светлая полоска под активным пунктом */
+.glass-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #f97316, #22c55e);
+  transition: width 0.25s ease;
+}
+
+.glass-nav a:hover {
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.glass-nav a.active {
+  color: #fefce8;
+}
+
+.glass-nav a.active::after {
+  width: 100%;
+}
+
+/* Основной контент под navbar */
+.page-container {
+  position: relative;
+  margin-top: 9rem;
+  width: 80%;
+  max-width: 960px;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.75);
+  border-radius: 24px;
+  padding: 1.75rem 2rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 24px 40px rgba(15, 23, 42, 0.7);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .glass-nav {
+    padding: 0.8rem 1.2rem;
+  }
+
+  .glass-nav ul {
+    gap: 1.1rem;
+  }
+
+  .page-container {
+    padding: 1.25rem 1.3rem;
+    margin-top: 8rem;
+  }
+}
