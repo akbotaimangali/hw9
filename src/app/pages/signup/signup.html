@@ -1,0 +1,46 @@
+<section class="page auth-page">
+  <h1 class="title-gradient">Sign up</h1>
+  <p class="page-text">
+    Create a new account using your email and password.
+  </p>
+
+  <form class="auth-form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        autocomplete="email"
+      />
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        minlength="6"
+        autocomplete="new-password"
+      />
+    </div>
+
+    <button class="btn primary" type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Creating account…' : 'Sign up' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="state-msg error">
+      {{ errorMessage }}
+    </div>
+
+    <p class="switch-link">
+      Already have an account?
+      <a routerLink="/login">Log in</a>
+    </p>
+  </form>
+</section>

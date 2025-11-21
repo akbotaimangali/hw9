@@ -1,18 +1,45 @@
-<section class="page login-page">
-  <h1 class="page-title">Login</h1>
+<section class="page auth-page">
+  <h1 class="title-gradient">Login</h1>
   <p class="page-text">
-    Authentication will be added in a future version of this app.
+    Sign in with your email and password to access your profile.
   </p>
 
-  <div class="login-placeholder">
-    <div class="field fake">
-      <label>Email</label>
-      <div class="fake-input"></div>
+  <form class="auth-form" (ngSubmit)="onSubmit()">
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+        autocomplete="email"
+      />
     </div>
-    <div class="field fake">
-      <label>Password</label>
-      <div class="fake-input"></div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        required
+        autocomplete="current-password"
+      />
     </div>
-    <button class="btn disabled" disabled>Sign in</button>
-  </div>
+
+    <button class="btn primary" type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Signing in…' : 'Sign in' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="state-msg error">
+      {{ errorMessage }}
+    </div>
+
+    <p class="switch-link">
+      Don’t have an account?
+      <a routerLink="/signup">Sign up</a>
+    </p>
+  </form>
 </section>

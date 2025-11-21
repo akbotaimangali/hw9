@@ -1,0 +1,19 @@
+.profile-page .page-title {
+  margin: 0 0 1rem;
+}
+
+.profile-card {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+.profile-card p {
+  margin: 0.25rem 0;
+}
+
+.state-msg.error {
+  color: #fca5a5;
+}

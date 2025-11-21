@@ -1,5 +1,5 @@
 <div class="app-bg">
-  <!-- Красивый фон по центру как на скрине -->
+  <!-- Красивый фон по центру -->
   <div class="hero-bg"></div>
 
   <!-- Стеклянный navbar -->
@@ -24,11 +24,39 @@
           Items
         </a>
       </li>
-      <li>
-        <a routerLink="/login" routerLinkActive="active">
-          Login
-        </a>
-      </li>
+
+      <!-- Если пользователь залогинен -->
+      <ng-container *ngIf="user$ | async as user; else loggedOutNav">
+        <li>
+          <a routerLink="/profile" routerLinkActive="active">
+            Profile
+          </a>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="link-button"
+            (click)="onLogout()"
+            [disabled]="isLoggingOut"
+          >
+            {{ isLoggingOut ? 'Logging out…' : 'Logout' }}
+          </button>
+        </li>
+      </ng-container>
+
+      <!-- Если НЕ залогинен -->
+      <ng-template #loggedOutNav>
+        <li>
+          <a routerLink="/login" routerLinkActive="active">
+            Login
+          </a>
+        </li>
+        <li>
+          <a routerLink="/signup" routerLinkActive="active">
+            Signup
+          </a>
+        </li>
+      </ng-template>
     </ul>
   </nav>
 
@@ -37,4 +65,3 @@
     <router-outlet></router-outlet>
   </main>
 </div>
-

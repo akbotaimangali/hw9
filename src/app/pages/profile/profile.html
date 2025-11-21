@@ -1,0 +1,33 @@
+<section class="page profile-page">
+  <h1 class="page-title">Profile</h1>
+
+  <ng-container *ngIf="user$ | async as user; else noUser">
+    <p class="page-text">
+      You are logged in with:
+    </p>
+
+    <div class="profile-card">
+      <p><strong>Email:</strong> {{ user.email }}</p>
+      <p><strong>UID:</strong> {{ user.uid }}</p>
+    </div>
+
+    <button
+      class="btn primary"
+      type="button"
+      (click)="onLogout()"
+      [disabled]="isLoggingOut"
+    >
+      {{ isLoggingOut ? 'Logging out…' : 'Logout' }}
+    </button>
+
+    <div *ngIf="errorMessage" class="state-msg error">
+      {{ errorMessage }}
+    </div>
+  </ng-container>
+
+  <ng-template #noUser>
+    <p class="state-msg error">
+      No authenticated user. Please log in again.
+    </p>
+  </ng-template>
+</section>
