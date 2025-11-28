@@ -3,17 +3,42 @@
     ← Back
   </button>
 
-  <div *ngIf="isLoading" class="state-msg">Loading item…</div>
+  <div *ngIf="isLoading$ | async" class="state-msg">
+    Loading item…
+  </div>
 
-  <div *ngIf="!isLoading && notFound" class="state-msg error">
+  <!-- not found -->
+  <div
+    *ngIf="
+      !(isLoading$ | async) &&
+      (errorMessage$ | async) === 'NOT_FOUND'
+    "
+    class="state-msg error"
+  >
     Item not found.
   </div>
 
-  <div *ngIf="!isLoading && !notFound && errorMessage" class="state-msg error">
-    {{ errorMessage }}
+  <!-- другие ошибки -->
+  <div
+    *ngIf="
+      !(isLoading$ | async) &&
+      (errorMessage$ | async) &&
+      (errorMessage$ | async) !== 'NOT_FOUND'
+    "
+    class="state-msg error"
+  >
+    {{ errorMessage$ | async }}
   </div>
 
-  <div *ngIf="!isLoading && item" class="details-card">
+  <!-- успешная загрузка -->
+  <div
+    *ngIf="
+      !(isLoading$ | async) &&
+      !(errorMessage$ | async) &&
+      (item$ | async) as item
+    "
+    class="details-card"
+  >
     <h2>{{ item.title }}</h2>
 
     <div class="details-layout">
@@ -23,14 +48,21 @@
         [alt]="item.title"
       />
       <ng-template #thumb>
-        <img *ngIf="item.thumbnail" [src]="item.thumbnail" [alt]="item.title" />
+        <img
+          *ngIf="item.thumbnail"
+          [src]="item.thumbnail"
+          [alt]="item.title"
+        />
       </ng-template>
 
       <div class="details-info">
         <p><strong>Description:</strong> {{ item.description }}</p>
         <p><strong>Category:</strong> {{ item.category }}</p>
         <p><strong>Brand:</strong> {{ item.brand }}</p>
-        <p><strong>Price:</strong> {{ item.price | currency:'USD':'symbol' }}</p>
+        <p>
+          <strong>Price:</strong>
+          {{ item.price | currency : 'USD' : 'symbol' }}
+        </p>
         <p><strong>Rating:</strong> {{ item.rating }}</p>
         <p><strong>Stock:</strong> {{ item.stock }}</p>
       </div>

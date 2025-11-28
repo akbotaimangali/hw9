@@ -89,3 +89,14 @@
   color: #e5e7eb;
   text-align: center;
 }
+
+
+.switch-link a {
+  color: #facc15;        
+  text-decoration: none;
+  font-style: normal;    
+}
+
+.switch-link a:hover {
+  text-decoration: underline;
+}

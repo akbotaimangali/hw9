@@ -2,8 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ItemsService } from '../../services/items.service';
-import { Item } from '../../models/item.model';
+import { Observable } from 'rxjs';
+
+// NgRx
+import { Store } from '@ngrx/store';
+import {
+  selectSelectedItem,
+  selectItemDetailsLoading,
+  selectItemDetailsError,
+} from '../state/items.selectors';
+import * as ItemsActions from '../state/items.actions';
 
 @Component({
   selector: 'app-item-details',
@@ -13,41 +21,30 @@ import { Item } from '../../models/item.model';
   styleUrls: ['./item-details.css'],
 })
 export class ItemDetails implements OnInit {
-  item?: Item;
-  isLoading = false;
-  errorMessage = '';
-  notFound = false;
+  item$!: Observable<any>;
+  isLoading$!: Observable<boolean>;
+  errorMessage$!: Observable<string | null>;
 
   constructor(
     private route: ActivatedRoute,
-    private itemsService: ItemsService,
     private location: Location,
-    private router: Router
-  ) {}
+    private router: Router,
+    private store: Store
+  ) {
+    // тут уже можно безопасно использовать store
+    this.item$ = this.store.select(selectSelectedItem);
+    this.isLoading$ = this.store.select(selectItemDetailsLoading);
+    this.errorMessage$ = this.store.select(selectItemDetailsError);
+  }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (!id) {
-      this.notFound = true;
+      this.router.navigateByUrl('/items');
       return;
     }
 
-    this.isLoading = true;
-    this.itemsService.getItemById(id).subscribe({
-      next: (item) => {
-        this.item = item;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.error(err);
-        this.isLoading = false;
-        if (err.status === 404) {
-          this.notFound = true;
-        } else {
-          this.errorMessage = 'Failed to load item details.';
-        }
-      },
-    });
+    this.store.dispatch(ItemsActions.loadItem({ id }));
   }
 
   goBack(): void {

@@ -2,11 +2,18 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, Observable } from 'rxjs';
 
-import { ItemsService } from '../../services/items.service';
-import { Item } from '../../models/item.model';
 import { ItemCard } from '../item-card/item-card';
+
+// NgRx
+import { Store } from '@ngrx/store';
+import {
+  selectItemsList,
+  selectItemsListLoading,
+  selectItemsListError,
+} from '../state/items.selectors';
+import * as ItemsActions from '../state/items.actions';
 
 @Component({
   selector: 'app-items-list',
@@ -16,24 +23,31 @@ import { ItemCard } from '../item-card/item-card';
   styleUrls: ['./items-list.css'],
 })
 export class ItemsList implements OnInit, OnDestroy {
-  items: Item[] = [];
-  isLoading = false;
-  errorMessage = '';
+  items$!: Observable<any[]>;
+  isLoading$!: Observable<boolean>;
+  errorMessage$!: Observable<string | null>;
+
   searchTerm = '';
 
   private routeSub?: Subscription;
 
   constructor(
-    private itemsService: ItemsService,
     private route: ActivatedRoute,
-    private router: Router
-  ) {}
+    private router: Router,
+    private store: Store
+  ) {
+    // инициализируем поля здесь, когда store уже есть
+    this.items$ = this.store.select(selectItemsList);
+    this.isLoading$ = this.store.select(selectItemsListLoading);
+    this.errorMessage$ = this.store.select(selectItemsListError);
+  }
 
   ngOnInit(): void {
     this.routeSub = this.route.queryParamMap.subscribe((params) => {
       const q = params.get('q') ?? '';
       this.searchTerm = q;
-      this.fetchItems(q);
+
+      this.store.dispatch(ItemsActions.loadItems({ query: q }));
     });
   }
 
@@ -48,23 +62,4 @@ export class ItemsList implements OnInit, OnDestroy {
       queryParamsHandling: 'merge',
     });
   }
-
-  private fetchItems(query: string): void {
-    this.isLoading = true;
-    this.errorMessage = '';
-    this.items = [];
-
-    this.itemsService.getItems(query).subscribe({
-      next: (items) => {
-        this.items = items;
-        this.isLoading = false;
-      },
-      error: (err) => {
-        console.error(err);
-        this.errorMessage = 'Failed to load items. Please try again.';
-        this.isLoading = false;
-      },
-    });
-  }
 }
-

@@ -7,13 +7,25 @@ import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { environment } from '../environments/environment';
 
+// NgRx
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { itemsReducer } from './items/state/items.reducer';
+import { ItemsEffects } from './items/state/items.effects';
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideHttpClient(),
 
-    // Firebase init
+    // Firebase
     provideFirebaseApp(() => initializeApp(environment.firebase)),
     provideAuth(() => getAuth()),
+
+    // NgRx Store
+    provideStore({ items: itemsReducer }),
+    provideEffects([ItemsEffects]),
+    provideStoreDevtools(),
   ],
 };

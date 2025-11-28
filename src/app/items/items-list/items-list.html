@@ -1,7 +1,6 @@
 <section class="items-list">
   <h2 class="title-gradient">Items</h2>
 
-
   <form (ngSubmit)="onSearch()" class="search-form">
     <input
       type="text"
@@ -12,22 +11,39 @@
     <button type="submit">Search</button>
   </form>
 
-  <div *ngIf="isLoading" class="state-msg">
+  <div *ngIf="isLoading$ | async" class="state-msg">
     Loading items…
   </div>
 
-  <div *ngIf="!isLoading && errorMessage" class="state-msg error">
-    {{ errorMessage }}
+  <div
+    *ngIf="!(isLoading$ | async) && (errorMessage$ | async) as error"
+    class="state-msg error"
+  >
+    {{ error }}
   </div>
 
-  <div *ngIf="!isLoading && !errorMessage && items.length === 0" class="state-msg">
+  <div
+    *ngIf="
+      !(isLoading$ | async) &&
+      !(errorMessage$ | async) &&
+      (items$ | async)?.length === 0
+    "
+    class="state-msg"
+  >
     No items found.
   </div>
 
   <div
-    *ngIf="!isLoading && !errorMessage && items.length > 0"
+    *ngIf="
+      !(isLoading$ | async) &&
+      !(errorMessage$ | async) &&
+      (items$ | async) as items
+    "
     class="items-grid"
   >
-    <app-item-card *ngFor="let item of items" [item]="item"></app-item-card>
+    <app-item-card
+      *ngFor="let item of items"
+      [item]="item"
+    ></app-item-card>
   </div>
 </section>
