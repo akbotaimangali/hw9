@@ -31,7 +31,7 @@ export class ItemDetails implements OnInit {
     private router: Router,
     private store: Store
   ) {
-    // тут уже можно безопасно использовать store
+    
     this.item$ = this.store.select(selectSelectedItem);
     this.isLoading$ = this.store.select(selectItemDetailsLoading);
     this.errorMessage$ = this.store.select(selectItemDetailsError);

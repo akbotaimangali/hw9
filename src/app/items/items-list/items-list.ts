@@ -36,7 +36,7 @@ export class ItemsList implements OnInit, OnDestroy {
     private router: Router,
     private store: Store
   ) {
-    // инициализируем поля здесь, когда store уже есть
+    
     this.items$ = this.store.select(selectItemsList);
     this.isLoading$ = this.store.select(selectItemsListLoading);
     this.errorMessage$ = this.store.select(selectItemsListError);

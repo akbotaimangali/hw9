@@ -51,8 +51,7 @@ export const itemsReducer = createReducer(
     ...state,
     detailsLoading: true,
     detailsError: null,
-    // можно очистить выбранный айтем, если хочешь:
-    // selectedItem: null,
+  
   })),
 
   on(ItemsActions.loadItemSuccess, (state, { item }) => ({
